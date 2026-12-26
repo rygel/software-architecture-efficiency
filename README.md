@@ -53,7 +53,9 @@ The fixture numbers are supplied, not measured by the skill.
 
 Read [the rationale](docs/rationale.md) for why the skill prioritizes minimal desktop RAM without WebViews, simpler server architectures, SQLite, Caddy and evidence-backed comparisons, including the tradeoffs and limits behind those choices.
 
-Version **1.4.2**. Both skills share the release version in their `SKILL.md` metadata.
+Version **1.4.3**. Both skills share the release version in their `SKILL.md` metadata.
+
+New local encodes default to hardware **AV1 → H.265/HEVC → H.264/AVC**, in that order. Skip a codec only after verifying it cannot meet the job requirements. If hardware support is unknown or the encoder fails, stop and report why. CPU rendering and encoding require an explicit request for that job.
 
 The [Local Video GPU companion](skills/local-video-gpu/SKILL.md) works independently. Architecture Efficiency also calls for it when a review covers local video. It checks transfers and CPU fallbacks against output quality and total render time. Installing it leaves renderer settings unchanged.
 

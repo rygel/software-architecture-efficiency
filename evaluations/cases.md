@@ -83,3 +83,9 @@ Snapshot: A standalone renderer logs GPU scene rendering, a readback to host mem
 Request: Can we make this local video job faster using the GPU?
 
 Snapshot: The only requested change is to put the existing compatible video and audio streams into another container. No edits, filtering or quality changes are allowed. The current pipeline decodes and re-encodes the video.
+
+## Case 14
+
+Request: Choose the default encoder for a preview and final export on each workstation. Keep quality unchanged.
+
+Snapshot: The destination accepts all three codecs. A can encode AV1, HEVC and AVC in hardware, but its preset selects AVC. B only decodes AV1 and encodes HEVC and AVC in hardware. C only encodes AVC in hardware. D has software encoders only. E has the same capabilities as A but reports a busy AV1 encoder. F lists an AV1 encoder in its build with no runtime evidence. Nobody authorized CPU processing.

@@ -1,7 +1,7 @@
 ---
 name: architecture-efficiency
 metadata:
-  version: "1.4.2"
+  version: "1.4.3"
 description: Use when reviewing or comparing a software architecture for RAM, CPU, speed, hosting cost or operational simplicity, including oversized stacks, Electron, Tauri or other WebView desktop apps, removing Docker, Redis or other services, deciding whether to rewrite a slow or memory-heavy application in another language or toolkit, SQLite versus PostgreSQL, and choosing a host. Include local video pipelines in broader architecture reviews. For standalone rendering use local-video-gpu when available. Skip ordinary feature work, creative prompts, unrelated debugging, writing Dockerfiles and migration execution.
 ---
 
@@ -10,6 +10,8 @@ description: Use when reviewing or comparing a software architecture for RAM, CP
 Produce an evidence-backed comparison of the current architecture and practical alternatives. Favor efficient native software, local SQLite where suitable, lean UIs and simple deployment. For server components, consider native services, Caddy and an explicit PostgreSQL path. These preferences guide investigation; they do not prove a rewrite will improve the workload.
 
 ## Local video workloads
+
+For every new encode, including previews and intermediates, choose hardware AV1 first, then hardware H.265/HEVC, then hardware H.264/AVC. Advance only on verified lack of support for the required output. Check actual encoding capability, encoder logs and output codec. Stop on unknown support, a runtime failure or no qualifying hardware. CPU rendering or encoding requires an explicit user request for that job. Preserve compatible streams when only remuxing.
 
 When a review includes local video processing, use the `local-video-gpu` companion skill if available. Load it by name or read the adjacent `../local-video-gpu/SKILL.md` once. For a standalone render job, use only the video workflow. For an editor or service, include the findings in the application review.
 
