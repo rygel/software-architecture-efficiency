@@ -1,13 +1,19 @@
 ---
 name: architecture-efficiency
 metadata:
-  version: "1.4.0"
-description: Use when reviewing or comparing a software architecture for RAM, CPU, speed, hosting cost or operational simplicity, including oversized stacks, Electron, Tauri or other WebView desktop apps, removing Docker, Redis or other services, deciding whether to rewrite a slow or memory-heavy application in another language or toolkit, SQLite versus PostgreSQL, and choosing a host. Not for ordinary feature work, debugging, writing Dockerfiles or carrying out a migration.
+  version: "1.4.1"
+description: Use when reviewing or comparing a software architecture for RAM, CPU, speed, hosting cost or operational simplicity, including oversized stacks, Electron, Tauri or other WebView desktop apps, removing Docker, Redis or other services, deciding whether to rewrite a slow or memory-heavy application in another language or toolkit, SQLite versus PostgreSQL, and choosing a host. Also use when designing or optimizing local video generation, rendering or transcoding for GPU acceleration, high CPU use or slow exports. Skip ordinary feature work, creative prompts, unrelated debugging, writing Dockerfiles and migration execution.
 ---
 
 # Architecture efficiency
 
 Produce an evidence-backed comparison of the current architecture and practical alternatives. Favor efficient native software, local SQLite where suitable, lean UIs and simple deployment. For server components, consider native services, Caddy and an explicit PostgreSQL path. These preferences guide investigation; they do not prove a rewrite will improve the workload.
+
+## Local video workloads
+
+For local video generation, rendering and transcoding, read [local-video.md](references/local-video.md). Prefer GPU execution for every supported frame stage. Keep frames on the device between stages and explain any CPU work left. Hardware encoding alone proves nothing about frame generation. Verify output quality, CPU time and elapsed time before claiming a win.
+
+For a standalone render job, skip the application tracks and use the review workflow below. For an editor or service, also apply the relevant track to the surrounding application. When implementation is requested, apply these checks in the existing pipeline within the authorized scope.
 
 ## Select the application track
 

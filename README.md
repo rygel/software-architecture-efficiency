@@ -24,6 +24,10 @@ A plain question works too:
 
 > Our Electron invoice app uses 620 MiB when idle. Is moving to Tauri the efficient choice?
 
+For local video generation and export:
+
+> My local render uses NVENC but still saturates the CPU. Trace a frame from generation through effects and encoding. Which stages can stay on the GPU? Show how to verify the result on a short clip without losing quality.
+
 The skill can also produce illustrative comparisons when no application is supplied. An architecture review does not authorize a rewrite, production changes or hosting purchases.
 
 ## Example output
@@ -49,7 +53,9 @@ The fixture numbers are supplied, not measured by the skill.
 
 Read [the rationale](docs/rationale.md) for why the skill prioritizes minimal desktop RAM without WebViews, simpler server architectures, SQLite, Caddy and evidence-backed comparisons, including the tradeoffs and limits behind those choices.
 
-Version: **1.4.0**. The skill version is recorded in `SKILL.md` under `metadata.version`; GitHub releases use matching tags such as `v1.4.0`.
+Version: **1.4.1**. The skill version is recorded in `SKILL.md` under `metadata.version`; GitHub releases use matching tags such as `v1.4.1`.
+
+For [local video](skills/architecture-efficiency/references/local-video.md), the skill prefers GPU processing from frame generation through encoding. It checks transfers and CPU fallbacks against output quality and total render time. Standalone jobs skip the application tracks. Installing the skill gives agents this guidance and leaves renderer settings unchanged.
 
 The shared skill selects a **desktop**, **server** or **hybrid** review track from the actual application. Desktop guidance covers installed UIs, local data and distribution. Server guidance covers hosted services and browser applications, concurrency, recovery and hosting. Hybrid reviews apply each track to its own components while sharing evidence and reporting rules.
 
@@ -98,6 +104,8 @@ Hosting prices are dated research snapshots and must be refreshed before current
 The references link to official product documentation. The decision guide includes a selective synthesis of [Project-Foundations](https://github.com/erophames/Project-Foundations) at a pinned commit, with file-level attribution. This skill does not require that plugin or its workflow.
 
 ## Evaluations
+
+Version 1.4.1 adds [two worked video cases](evaluations/v1.4.1.md) covering a CPU overlay before hardware encoding and a container change that can skip rendering. These are author checks. The model runs below cover earlier versions.
 
 Version 1.4.0 changes how the skill is found and used, so it was checked on that: in a [recorded run](evaluations/v1.4.0.md) on Claude Code (Claude Opus 5.5) and OpenCode (DeepSeek V4.1 Flash) the skill loaded on all 15 runs that should trigger it and on none of the 12 that should not, and Claude Code passed Cases 08 and 10 ([responses](evaluations/responses-v1.4.0.md)). The record lists what was not valid or not run, including Codex.
 
