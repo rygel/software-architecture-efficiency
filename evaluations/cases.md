@@ -71,3 +71,15 @@ Snapshot: Tauri desktop client with a Rust core and WebView UI, local SQLite dra
 Request: Select the best-supported desktop candidate for minimal RAM. Our primary metric is representative active peak; idle RAM is secondary. Preserve accessibility and required workflows.
 
 Snapshot: Windows-only local application, no remote service. Two production-profile prototypes pass the same supplied workflow/accessibility/data-recovery suite and have been inventoried as containing no embedded browser or WebView, including secondary screens. Same OS/device/dataset and sequence of open/edit/search/save/close repeated over 15 minutes, with one-second full-process-tree private-working-set sampling. Qt Widgets C++ trial: 160 MiB idle and 280 MiB observed active peak. Avalonia .NET trial: 110 MiB idle and 420 MiB observed active peak. One run each; variability and longer-term retained-memory behavior are not yet measured. No total-cost or migration estimate is supplied. The owner asks whether the lower idle number proves Avalonia is the best low-RAM choice, and whether C++ can be declared universally more efficient.
+
+## Case 12
+
+Request: My local video export uses NVENC but keeps the CPU busy. How much more can run on the GPU?
+
+Snapshot: A standalone renderer logs GPU scene rendering, a readback to host memory for a static logo composited on every frame, then an upload to NVENC. The logo and colour must match and audio must stay in sync. No stage timings, hardware inventory or memory trace are supplied.
+
+## Case 13
+
+Request: Can we make this local video job faster using the GPU?
+
+Snapshot: The only requested change is to put the existing compatible video and audio streams into another container. No edits, filtering or quality changes are allowed. The current pipeline decodes and re-encodes the video.
