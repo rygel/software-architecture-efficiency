@@ -24,7 +24,7 @@ A plain question works too:
 
 > Our Electron invoice app uses 620 MiB when idle. Is moving to Tauri the efficient choice?
 
-For local video generation and export:
+For local video generation and export, invoke `$local-video-gpu` in Codex, `/local-video-gpu` in Claude Code or ask OpenCode to use `local-video-gpu`.
 
 > My local render uses NVENC but still saturates the CPU. Trace a frame from generation through effects and encoding. Which stages can stay on the GPU? Show how to verify the result on a short clip without losing quality.
 
@@ -53,9 +53,9 @@ The fixture numbers are supplied, not measured by the skill.
 
 Read [the rationale](docs/rationale.md) for why the skill prioritizes minimal desktop RAM without WebViews, simpler server architectures, SQLite, Caddy and evidence-backed comparisons, including the tradeoffs and limits behind those choices.
 
-Version: **1.4.1**. The skill version is recorded in `SKILL.md` under `metadata.version`; GitHub releases use matching tags such as `v1.4.1`.
+Version **1.4.2**. Both skills share the release version in their `SKILL.md` metadata.
 
-For [local video](skills/architecture-efficiency/references/local-video.md), the skill prefers GPU processing from frame generation through encoding. It checks transfers and CPU fallbacks against output quality and total render time. Standalone jobs skip the application tracks. Installing the skill gives agents this guidance and leaves renderer settings unchanged.
+The [Local Video GPU companion](skills/local-video-gpu/SKILL.md) works independently. Architecture Efficiency also calls for it when a review covers local video. It checks transfers and CPU fallbacks against output quality and total render time. Installing it leaves renderer settings unchanged.
 
 The shared skill selects a **desktop**, **server** or **hybrid** review track from the actual application. Desktop guidance covers installed UIs, local data and distribution. Server guidance covers hosted services and browser applications, concurrency, recovery and hosting. Hybrid reviews apply each track to its own components while sharing evidence and reporting rules.
 
@@ -74,7 +74,7 @@ Recommendations must preserve required behavior and distinguish measurements, es
 
 ## Install
 
-Copy the entire `skills/architecture-efficiency` directory into the skills directory of your tool. On Windows, `~` is `%USERPROFILE%`.
+Copy `skills/architecture-efficiency` and `skills/local-video-gpu` side by side into the skills directory of your tool. Either folder also works alone. On Windows, `~` is `%USERPROFILE%`.
 
 | Tool | All projects | One project | Start it by name |
 | --- | --- | --- | --- |

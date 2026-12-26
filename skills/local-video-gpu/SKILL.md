@@ -1,4 +1,13 @@
+---
+name: local-video-gpu
+metadata:
+  version: "1.4.2"
+description: Use when building or running local video generation, rendering, compositing or transcoding pipelines, especially for slow exports, high CPU use, GPU acceleration, VRAM pressure or NVENC fallbacks. Skip creative prompts, storyboards, playback troubleshooting and hosted generation without local processing.
+---
+
 # Local video on the GPU
+
+Prefer GPU execution for every supported frame stage. For implementation requests, change the existing renderer or export pipeline within scope. For reviews, give a stage-by-stage recommendation. In either case identify remaining CPU work and distinguish observed results from proposed changes.
 
 Start with the project's renderer, presets, logs and previous timings. Respect device reservations and user pauses. A review alone does not authorize running a model or a full render.
 
