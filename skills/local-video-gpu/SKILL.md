@@ -1,8 +1,8 @@
 ---
 name: local-video-gpu
 metadata:
-  version: "1.4.2"
-description: Use when building or running local video generation, rendering, compositing or transcoding pipelines, especially for slow exports, high CPU use, GPU acceleration, VRAM pressure or NVENC fallbacks. Skip creative prompts, storyboards, playback troubleshooting and hosted generation without local processing.
+  version: "1.4.3"
+description: Select hardware AV1, HEVC or H.264 for local video renders and exports. Use for generation, compositing, transcoding, slow exports, high CPU use, GPU acceleration, VRAM pressure or NVENC fallbacks. Skip creative prompts, storyboards, playback troubleshooting and hosted generation without local processing.
 ---
 
 # Local video on the GPU
@@ -10,6 +10,22 @@ description: Use when building or running local video generation, rendering, com
 Prefer GPU execution for every supported frame stage. For implementation requests, change the existing renderer or export pipeline within scope. For reviews, give a stage-by-stage recommendation. In either case identify remaining CPU work and distinguish observed results from proposed changes.
 
 Start with the project's renderer, presets, logs and previous timings. Respect device reservations and user pauses. A review alone does not authorize running a model or a full render.
+
+## Choose the encoder before rendering
+
+For each new encode, including previews, segments, intermediates and final exports, use the first supported option in this order:
+
+1. Hardware AV1.
+2. Hardware H.265/HEVC only if hardware AV1 is unsupported for the job.
+3. Hardware H.264/AVC only if both newer hardware codecs are unsupported for the job.
+
+Check the actual device's **encode** capabilities, driver and application backend against resolution, frame rate, profile, bit depth, chroma, alpha, HDR and required destination support. Decode support and an encoder listed in a build are insufficient. Preserve output requirements. A preset default or a preference for wider playback compatibility cannot justify a downgrade.
+
+Pin the chosen hardware encoder and disable automatic software fallback. Record the evidence for skipping any higher priority codec. If support is unknown, no hardware qualifies, or the encoder fails at runtime, stop and report the constraint and exact error. A busy device or an out-of-memory error does not establish missing codec support.
+
+CPU rendering or encoding requires an explicit user request for that job. A request to finish the export or use a particular codec grants no such permission. The same rule applies to falling back to software decoding, frame effects or model offload. CPU orchestration, audio and muxing remain allowed.
+
+When rendering is authorized, verify a short representative output before scaling up. Check the actual hardware backend in the runtime log and probe the video stream for the selected codec and required properties. Repeat for every generated file before acceptance, reuse or delivery. Stop on a mismatch, software substitution or unverifiable output. For a container-only change, copy compatible streams unchanged.
 
 ## Trace a frame
 
@@ -25,8 +41,8 @@ Use the running job's device logs, negotiated filter graph or profiler trace. A 
 
 1. Remove unnecessary work first. If only repackaging compatible streams, copy them without decoding or re-encoding.
 2. Select supported GPU implementations for the remaining frame stages, starting with the largest measured CPU cost. Check the installed driver, runtime, renderer build and device interoperability. Reuse device buffers or compatible surfaces through encoding. Verify transfers even when adjacent stages both use a GPU.
-3. If an effect needs the CPU, try a compatible GPU equivalent. For static overlays, consider rasterizing once and reusing the uploaded texture. Otherwise group CPU operations between one download and re-upload where possible. Keep orchestration, audio and muxing on CPU when appropriate.
-4. Bound in-flight frames and batches against observed memory headroom. On memory pressure, try smaller batches or supported tiling and check seams and temporal consistency. Preserve resolution, model, precision and quality requirements. Report the exact fallback stage and reason. If GPU execution is mandatory, stop on unsupported stages instead of silently switching to software.
+3. If an effect needs the CPU, try a compatible GPU equivalent. For static overlays, consider reusing an uploaded texture. If no GPU path works, stop unless the user explicitly requests CPU processing for that stage. Group authorized CPU operations between one download and re-upload where possible.
+4. Bound in-flight frames and batches against observed memory headroom. On memory pressure, try smaller batches or supported tiling and check seams and temporal consistency. Preserve resolution, model, precision and quality requirements. Report any authorized CPU stage and its reason.
 
 Example: a CPU compositor sends raw frames to NVENC. Changing the encoder preset leaves compositing on the CPU. Test the renderer's GPU compositor and a compatible handoff to the encoder. Check the trace for a readback before claiming frames stay on the device.
 
