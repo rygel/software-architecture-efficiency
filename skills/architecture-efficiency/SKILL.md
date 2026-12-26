@@ -1,8 +1,8 @@
 ---
 name: architecture-efficiency
 metadata:
-  version: "1.4.1"
-description: Use when reviewing or comparing a software architecture for RAM, CPU, speed, hosting cost or operational simplicity, including oversized stacks, Electron, Tauri or other WebView desktop apps, removing Docker, Redis or other services, deciding whether to rewrite a slow or memory-heavy application in another language or toolkit, SQLite versus PostgreSQL, and choosing a host. Also use when designing or optimizing local video generation, rendering or transcoding for GPU acceleration, high CPU use or slow exports. Skip ordinary feature work, creative prompts, unrelated debugging, writing Dockerfiles and migration execution.
+  version: "1.4.2"
+description: Use when reviewing or comparing a software architecture for RAM, CPU, speed, hosting cost or operational simplicity, including oversized stacks, Electron, Tauri or other WebView desktop apps, removing Docker, Redis or other services, deciding whether to rewrite a slow or memory-heavy application in another language or toolkit, SQLite versus PostgreSQL, and choosing a host. Include local video pipelines in broader architecture reviews. For standalone rendering use local-video-gpu when available. Skip ordinary feature work, creative prompts, unrelated debugging, writing Dockerfiles and migration execution.
 ---
 
 # Architecture efficiency
@@ -11,9 +11,9 @@ Produce an evidence-backed comparison of the current architecture and practical 
 
 ## Local video workloads
 
-For local video generation, rendering and transcoding, read [local-video.md](references/local-video.md). Prefer GPU execution for every supported frame stage. Keep frames on the device between stages and explain any CPU work left. Hardware encoding alone proves nothing about frame generation. Verify output quality, CPU time and elapsed time before claiming a win.
+When a review includes local video processing, use the `local-video-gpu` companion skill if available. Load it by name or read the adjacent `../local-video-gpu/SKILL.md` once. For a standalone render job, use only the video workflow. For an editor or service, include the findings in the application review.
 
-For a standalone render job, skip the application tracks and use the review workflow below. For an editor or service, also apply the relevant track to the surrounding application. When implementation is requested, apply these checks in the existing pipeline within the authorized scope.
+If the companion is missing, trace generation, filters, transfers and encoding separately. Prefer supported GPU stages, explain remaining CPU work and compare quality, CPU time and elapsed time on the same clip. Hardware encoding alone proves nothing about frame generation.
 
 ## Select the application track
 
